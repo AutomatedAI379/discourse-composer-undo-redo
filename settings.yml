@@ -1,0 +1,9 @@
+# Register SVG icons used by this theme component.
+# Discourse only includes icons in the SVG sprite when they are explicitly
+# referenced in core, plugins, or registered here. Without this, the
+# toolbar buttons render with empty <use> elements (button works, icon
+# is blank).
+svg_icons:
+  type: list
+  list_type: simple
+  default: "undo|redo"
