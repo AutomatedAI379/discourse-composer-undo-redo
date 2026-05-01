@@ -1,0 +1,41 @@
+// Discourse theme component: Undo/Redo toolbar buttons in the composer.
+// Buttons are registered with `id: "undo"` / `id: "redo"`, which Discourse
+// surfaces as `data-id` on the rendered <button>.
+
+.d-editor .toolbar-button[data-id="undo"],
+.d-editor .toolbar-button[data-id="redo"] {
+  margin-left: 6px;
+  margin-right: 2px;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.d-editor .toolbar-button[data-id="undo"] svg,
+.d-editor .toolbar-button[data-id="redo"] svg {
+  width: 1em;
+  height: 1em;
+  fill: var(--primary-medium);
+  transition:
+    fill 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.d-editor .toolbar-button[data-id="undo"]:hover,
+.d-editor .toolbar-button[data-id="redo"]:hover,
+.d-editor .toolbar-button[data-id="undo"]:focus-visible,
+.d-editor .toolbar-button[data-id="redo"]:focus-visible {
+  background-color: var(--primary-low);
+}
+
+.d-editor .toolbar-button[data-id="undo"]:hover svg,
+.d-editor .toolbar-button[data-id="redo"]:hover svg,
+.d-editor .toolbar-button[data-id="undo"]:focus-visible svg,
+.d-editor .toolbar-button[data-id="redo"]:focus-visible svg {
+  fill: var(--primary-high);
+}
+
+.d-editor .toolbar-button[data-id="undo"][disabled],
+.d-editor .toolbar-button[data-id="redo"][disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
