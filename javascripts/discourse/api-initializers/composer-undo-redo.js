@@ -21,7 +21,10 @@ export default apiInitializer("1.39.0", (api) => {
     toolbar.addButton({
       id: "undo",
       group: "extras",
-      icon: "undo",
+      // Canonical FA6 name. "undo" / "rotate-left" are FA5 aliases that
+      // sometimes resolve in lookups but don't get added to the SVG
+      // sprite under those names — the <use> reference then misses.
+      icon: "arrow-rotate-left",
       title: "Undo (Ctrl/Cmd+Z)",
       perform: () => runEditorCommand("undo"),
     });
@@ -29,7 +32,7 @@ export default apiInitializer("1.39.0", (api) => {
     toolbar.addButton({
       id: "redo",
       group: "extras",
-      icon: "redo",
+      icon: "arrow-rotate-right",
       title: "Redo (Ctrl/Cmd+Shift+Z)",
       perform: () => runEditorCommand("redo"),
     });

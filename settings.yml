@@ -1,9 +1,14 @@
 # Register SVG icons used by this theme component.
-# Discourse only includes icons in the SVG sprite when they are explicitly
-# referenced in core, plugins, or registered here. Without this, the
-# toolbar buttons render with empty <use> elements (button works, icon
-# is blank).
+# Discourse only includes icons in the theme's SVG sprite if they are
+# explicitly registered here (or used in core / a plugin). Without this
+# the toolbar button renders the SVG element (taking 1em space) but the
+# inner <use href="#..."> reference resolves to nothing — button works,
+# icon stays blank.
+#
+# Use canonical FA6 names. FA5 aliases (undo, redo, rotate-left,
+# rotate-right) sometimes resolve in icon lookups but the sprite is
+# generated under the canonical name only.
 svg_icons:
   type: list
   list_type: simple
-  default: "undo|redo"
+  default: "arrow-rotate-left|arrow-rotate-right"
